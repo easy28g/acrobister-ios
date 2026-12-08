@@ -1,9 +1,10 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../core/widgets/gradient_banner.dart'; // <-- Импорт
 import 'providers/events_provider.dart';
 import 'widgets/day_card.dart';
 
@@ -19,13 +20,6 @@ class EventDetailScreen extends ConsumerWidget {
       appBar: AppBar(
         leading: BackButton(onPressed: () => context.pop()),
         title: const Text('Карты зон'),
-        actions: [
-          IconButton(
-            tooltip: 'Правила',
-            icon: const Icon(Icons.menu_book),
-            onPressed: () => context.push('/rules'),
-          ),
-        ],
       ),
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: AppColors.primary,
@@ -52,12 +46,23 @@ class EventDetailScreen extends ConsumerWidget {
           ]),
           data: (days) => ListView(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
-            children: days.isEmpty
-                ? [
-                    const SizedBox(height: 100),
-                    const Center(child: Text('Карты пока не опубликованы', style: AppText.soft)),
-                  ]
-                : days.map((d) => DayCard(day: d)).toList(),
+            children: [
+              // 1. Новая кнопка правил в самом верху под AppBar
+              GradientBanner(
+                title: 'Правила квеста\nНажмите, чтобы прочитать',
+                onTap: () => context.push('/rules'),
+                icon: Icons.assignment_outlined,
+              ),
+              const SizedBox(height: 20),
+
+              // 2. Список карт
+              ...days.isEmpty
+                  ? [
+                      const SizedBox(height: 60),
+                      Center(child: Text('Карты пока не опубликованы', style: AppText.soft)),
+                    ]
+                  : days.map((d) => DayCard(day: d)).toList(),
+            ],
           ),
         ),
       ),
