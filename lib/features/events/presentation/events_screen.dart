@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
-import '../../../core/widgets/gradient_banner.dart'; // <-- Импорт нового виджета
+import '../../../core/widgets/quick_actions_panel.dart';
+import '../../../core/widgets/shimmer_loading.dart';
+import '../../../core/widgets/empty_state.dart'; 
 import '../../tickets/presentation/providers/tickets_provider.dart';
 import 'providers/events_provider.dart';
 import 'widgets/event_card.dart';
@@ -22,13 +24,6 @@ class EventsScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('ACROBISTER',
             style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 1)),
-        actions: [
-          IconButton(
-            tooltip: 'Мои приглашения',
-            icon: const Icon(Icons.confirmation_number_outlined),
-            onPressed: () => context.push('/tickets'),
-          ),
-        ],
       ),
       body: RefreshIndicator(
         onRefresh: () async {
@@ -36,7 +31,24 @@ class EventsScreen extends ConsumerWidget {
           ref.invalidate(activatedCodesProvider);
         },
         child: eventsAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => ListView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+            children: const [
+              Row(
+                children: [
+                  Expanded(child: ShimmerBox(height: 100, borderRadius: BorderRadius.all(Radius.circular(16)))),
+                  SizedBox(width: 12),
+                  Expanded(child: ShimmerBox(height: 100, borderRadius: BorderRadius.all(Radius.circular(16)))),
+                  SizedBox(width: 12),
+                  Expanded(child: ShimmerBox(height: 100, borderRadius: BorderRadius.all(Radius.circular(16)))),
+                ],
+              ),
+              SizedBox(height: 24),
+              EventCardSkeleton(),
+              EventCardSkeleton(),
+              EventCardSkeleton(),
+            ],
+          ),
           error: (e, _) => _ErrorState(
             message: '$e',
             onRetry: () => ref.invalidate(eventsProvider),
@@ -44,27 +56,18 @@ class EventsScreen extends ConsumerWidget {
           data: (events) => ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
             children: [
-              // 1. Кнопка ввода кода
-              GradientBanner(
-                title: 'Есть код приглашения?\nВведите его здесь',
-                onTap: () => context.push('/enter-code'),
+              QuickActionsPanel(
+                onEnterCode: () => context.push('/enter-code'),
+                onMyTickets: () => context.push('/tickets'),
+                onRules: () => context.push('/rules'),
               ),
-              const SizedBox(height: 12),
-              
-              // 2. Новая кнопка правил (в таком же стиле)
-              GradientBanner(
-                title: 'Правила квеста\nНажмите, чтобы прочитать',
-                onTap: () => context.push('/rules'),
-                icon: Icons.assignment_outlined, // Иконка правил
-              ),
-              const SizedBox(height: 16),
-
-              // 3. Список эвентов
+              const SizedBox(height: 24),
               if (events.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(top: 80),
-                  child: Center(
-                    child: Text('Пока нет активных эвентов', style: AppText.soft),
+                const Padding(
+                  padding: EdgeInsets.only(top: 40),
+                  child: EmptyState(
+                    title: 'Пока тихо...',
+                    subtitle: 'Новые квесты появятся здесь. Следите за обновлениями!',
                   ),
                 )
               else
@@ -86,7 +89,6 @@ class EventsScreen extends ConsumerWidget {
   }
 }
 
-// _InstructionBanner и _ErrorState оставляем внизу файла
 class _ErrorState extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;

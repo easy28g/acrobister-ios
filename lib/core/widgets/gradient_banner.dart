@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
+import 'pressable_scale.dart';
 
 class GradientBanner extends StatelessWidget {
   final String title;
@@ -15,8 +16,9 @@ class GradientBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return PressableScale(
       onTap: onTap,
+      scaleDown: 0.97, // Баннеры большие, их можно сжимать чуть меньше
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
         decoration: BoxDecoration(

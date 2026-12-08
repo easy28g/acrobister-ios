@@ -13,3 +13,13 @@ final eventDaysProvider =
     FutureProvider.family<List<EventDay>, String>((ref, eventId) {
   return ref.watch(eventsRepositoryProvider).fetchDays(eventId);
 });
+
+final singleEventProvider = Provider.family<Event?, String>((ref, eventId) {
+  final events = ref.watch(eventsProvider).valueOrNull;
+  if (events == null) return null;
+  try {
+    return events.firstWhere((e) => e.id == eventId);
+  } catch (_) {
+    return null;
+  }
+});

@@ -7,6 +7,9 @@ import 'package:intl/intl.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/gradient_button.dart';
+import '../../../core/widgets/gradient_banner.dart';
+import '../../../core/widgets/shimmer_loading.dart';
+import '../../../core/widgets/empty_state.dart'; 
 import '../domain/ticket.dart';
 import 'invitation_sheet.dart';
 import 'providers/tickets_provider.dart';
@@ -25,7 +28,16 @@ class MyTicketsScreen extends ConsumerWidget {
       body: RefreshIndicator(
         onRefresh: () async => ref.invalidate(myTicketsProvider),
         child: ticketsAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => ListView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+            children: const [
+              ShimmerBox(height: 80, borderRadius: BorderRadius.all(Radius.circular(14))),
+              SizedBox(height: 16),
+              ShimmerBox(height: 280, borderRadius: BorderRadius.all(Radius.circular(18))),
+              SizedBox(height: 18),
+              ShimmerBox(height: 280, borderRadius: BorderRadius.all(Radius.circular(18))),
+            ],
+          ),
           error: (e, _) => ListView(children: [
             const SizedBox(height: 120),
             const Icon(Icons.cloud_off, size: 48, color: AppColors.inkSoft),
@@ -33,24 +45,34 @@ class MyTicketsScreen extends ConsumerWidget {
             Center(child: Text('$e', style: AppText.soft, textAlign: TextAlign.center)),
           ]),
           data: (tickets) => tickets.isEmpty
-              ? ListView(children: [
-                  const SizedBox(height: 100),
-                  const Icon(Icons.confirmation_number_outlined,
-                      size: 48, color: AppColors.inkSoft),
-                  const SizedBox(height: 12),
-                  const Center(child: const Text('У вас пока нет приглашений', style: AppText.soft)),
-                  const SizedBox(height: 20),
-                  Center(
-                    child: TextButton.icon(
-                      onPressed: () => context.push('/enter-code'),
-                      icon: const Icon(Icons.add),
-                      label: const Text('Ввести код'),
+              ? ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                  children: [
+                    GradientBanner(
+                      title: 'Правила квеста\nНажмите, чтобы прочитать',
+                      onTap: () => context.push('/rules'),
+                      icon: Icons.article_outlined,
                     ),
-                  ),
-                ])
+                    const SizedBox(height: 60),
+                    EmptyState(
+                      title: 'Нет билетов',
+                      subtitle: 'У вас пока нет активированных приглашений. Введите код, чтобы начать приключение.',
+                      buttonLabel: 'Ввести код',
+                      onButtonPressed: () => context.push('/enter-code'),
+                    ),
+                  ],
+                )
               : ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-                  children: tickets.map((t) => _TicketCard(ticket: t)).toList(),
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                  children: [
+                    GradientBanner(
+                      title: 'Правила квеста\nНажмите, чтобы прочитать',
+                      onTap: () => context.push('/rules'),
+                      icon: Icons.article_outlined,
+                    ),
+                    const SizedBox(height: 16),
+                    ...tickets.map((t) => _TicketCard(ticket: t)),
+                  ],
                 ),
         ),
       ),

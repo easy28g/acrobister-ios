@@ -1,6 +1,7 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
+import 'pressable_scale.dart';
 
 class GradientButton extends StatelessWidget {
   final String label;
@@ -19,10 +20,11 @@ class GradientButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onPressed != null && !loading;
-    return Opacity(
-      opacity: enabled ? 1 : 0.6,
-      child: GestureDetector(
-        onTap: enabled ? onPressed : null,
+    
+    return PressableScale(
+      onTap: enabled ? onPressed : null,
+      child: Opacity(
+        opacity: enabled ? 1 : 0.6,
         child: Container(
           height: 54,
           decoration: BoxDecoration(
