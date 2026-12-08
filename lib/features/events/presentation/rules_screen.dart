@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/pressable_scale.dart';
-import '../../../core/widgets/gradient_button.dart';
 
 class RulesScreen extends StatelessWidget {
   const RulesScreen({super.key});
@@ -22,9 +21,9 @@ class RulesScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // 1. Шапка экрана
-              Text('Официальные правила', style: AppText.h1),
+              const Text('Официальные правила', style: AppText.h1),
               const SizedBox(height: 8),
-              Text(
+              const Text(
                 'Пожалуйста, ознакомьтесь с правилами перед началом участия в городском квесте ACROBISTER.',
                 style: AppText.soft,
               ),
