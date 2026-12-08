@@ -1,0 +1,68 @@
+name: acrobister
+description: ACROBISTER — городской квест. Клиент к бэкенду Spring Boot.
+publish_to: 'none'
+version: 1.0.0+2
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.5.1
+
+  # Навигация
+  go_router: ^14.2.0
+
+  # Сеть
+  dio: ^5.4.3+1
+
+  # Безопасное хранение (Keychain / Keystore)
+  flutter_secure_storage: ^9.2.2
+
+  # Кэш картинок зоны с бэкенда
+  cached_network_image: ^3.3.1
+
+  # Загрузка фото находки
+  image_picker: ^1.1.2
+  flutter_image_compress: ^2.3.0
+
+  # Мелочи
+  intl: ^0.19.0
+  cupertino_icons: ^1.0.6
+  material_ui: ^0.0.1
+
+# ── ВСЕ dev_dependencies в ОДНОМ блоке ──
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.1
+  flutter_native_splash: ^2.4.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icon/
+    - assets/splash/
+    - assets/images/demo/
+
+# ── Настройка иконки приложения ──
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"
+  # Фон для адаптивной иконки Android (тёмный, как бренд)
+  adaptive_icon_background: "#07080D"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+
+# ── Настройка splash-экрана ──
+flutter_native_splash:
+  color: "#07080D"
+  image: "assets/splash/logo.png"
+  android_12:
+    color: "#07080D"
+    image: "assets/splash/logo.png"

@@ -1,0 +1,60 @@
+# ─── Разное ───
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# ─── IDE (IntelliJ / Android Studio / VS Code) ───
+*.iml
+*.ipr
+*.iws
+.idea/
+#.vscode/
+
+# ─── Flutter / Dart / Pub ───
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# ─── Symbolication / Obfuscation ───
+app.*.symbols
+app.*.map.json
+
+# ─── Android ───
+/android/app/debug
+/android/app/profile
+/android/app/release
+android/.gradle/
+android/captures/
+android/app/.cxx/
+**/GeneratedPluginRegistrant.*
+# локальные пути к SDK — у каждого разработчика свои
+android/local.properties
+
+# ─── iOS / macOS (генерируемое, в репозиторий не нужно) ───
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/ephemeral/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+**/xcuserdata/
+
+# ─── СЕКРЕТЫ: подпись релиза и ключи — НИКОГДА в git ───
+key.properties
+*.jks
+*.keystore
+.env
+.env.*
